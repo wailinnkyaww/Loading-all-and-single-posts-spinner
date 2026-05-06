@@ -1,18 +1,25 @@
 <template>
   <div class="home">
-    <img alt="Vue logo" src="../assets/logo.png">
-    <HelloWorld msg="Welcome to Your Vue.js App"/>
+    <div v-if="error">{{ error }} <br /></div>
+    <div v-if="posts.length > 0">
+      <PostLists :posts="posts"></PostLists>
+    </div>
+    <div v-else>
+      <SpinnerUI />
+    </div>
   </div>
 </template>
 
 <script>
-// @ is an alias to /src
-import HelloWorld from '@/components/HelloWorld.vue'
-
+import getPosts from "../composables/getPosts";
+import PostLists from "../components/PostLists";
+import SpinnerUI from "@/components/SpinnerUI.vue";
 export default {
-  name: 'HomeView',
-  components: {
-    HelloWorld
-  }
-}
-</script>
+  components: { PostLists, SpinnerUI },
+  setup(props) {
+    let { posts, error, load } = getPosts();
+    load();
+    return { posts, error };
+  },
+};
+</script> 

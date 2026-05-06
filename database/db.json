@@ -1,0 +1,19 @@
+{
+    "posts": [
+        {
+            "title": "ရေမယ်တော်",
+            "id": 1,
+            "body": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,"
+        },
+        {
+            "title": "Lorem မယ်တော်",
+            "id": 2,
+            "body": "lorem ipsum dolor sit amet"
+        },
+        {
+            "title": "မယ်တော်မာယာဒေဝီ",
+            "id": 3,
+            "body": "lorem1000"
+        }
+    ]
+}
